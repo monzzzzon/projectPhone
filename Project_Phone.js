@@ -1,8 +1,18 @@
 let shake = 0;
+let startButton;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
   setupMotion(10);
+  
+  // Create the phone tilt activation button
+  startButton = createButton("ENABLE PHONE TILT");
+  startButton.position(width / 2 - 85, height - 100);
+
+  startButton.mousePressed(function() {
+    setupOrientation(2);
+    startButton.html("PHONE TILT ENABLED");
+  });
 }
 
 function draw() {
